@@ -118,11 +118,25 @@
         tone(c, { start: now, dur: 1.5, freq: 360 * p, end: 620 * p, type: 'sine', gain: 0.22 * v, vibrato: 5, vibratoDepth: 25 * p });
         tone(c, { start: now + 0.7, dur: 0.9, freq: 620 * p, end: 280 * p, type: 'triangle', gain: 0.13 * v, vibrato: 5, vibratoDepth: 18 });
         break;
-      case 'bird':
-        for (let i = 0; i < 5; i++) {
-          tone(c, { start: now + i * 0.17, dur: 0.1, freq: 1750 * p + i * 90, end: 2650 * p, type: 'sine', gain: 0.16 * v });
+      case 'bird': {
+        // 小鳥啾啾：輕快短促的上揚啾啾（每個音節都是快速滑上去的高音）
+        const notes = [0, 0.15, 0.3, 0.52, 0.67];
+        notes.forEach((t, i) => {
+          tone(c, { start: now + t, dur: 0.09, freq: (2050 + i * 130) * p, end: (2950 + i * 150) * p, type: 'sine', gain: 0.15 * v });
+          tone(c, { start: now + t + 0.02, dur: 0.06, freq: (3400 + i * 110) * p, type: 'sine', gain: 0.06 * v });
+        });
+        break;
+      }
+      case 'parrot': {
+        // 鸚鵡尖叫：刺耳沙啞的高音尖叫，三聲連叫帶粗糙感
+        for (let i = 0; i < 3; i++) {
+          const t = now + i * 0.32;
+          tone(c, { start: t, dur: 0.26, freq: 1950 * p, end: 1050 * p, type: 'sawtooth', gain: 0.22 * v, filter: 'bandpass', filterFreq: 2300 * p, vibrato: 42, vibratoDepth: 85 * p });
+          tone(c, { start: t + 0.03, dur: 0.2, freq: 2900 * p, end: 2100 * p, type: 'square', gain: 0.1 * v, filter: 'highpass', filterFreq: 1800 * p });
+          noiseBurst(c, { start: t, dur: 0.24, freq: 2600 * p, filter: 'bandpass', gain: 0.13 * v, q: 0.8 });
         }
         break;
+      }
       case 'bunny':
         tone(c, { start: now, dur: 0.7, freq: 150 * p, type: 'sine', gain: 0.05 * v });
         for (let i = 0; i < 14; i++) {

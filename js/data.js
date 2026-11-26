@@ -55,7 +55,7 @@ App.data = {
     { id: 'meow', name: '貓咪喵～', emoji: '🐱', desc: '上揚的喵叫', base: 620, type: 'meow', species: 'cat' },
     { id: 'purr', name: '滿足呼嚕', emoji: '😻', desc: '低頻舒緩呼嚕', base: 90, type: 'purr', species: 'cat' },
     { id: 'bird', name: '小鳥啾啾', emoji: '🦜', desc: '輕脆鳥鳴', base: 1800, type: 'bird', species: 'bird' },
-    { id: 'parrot', name: '鸚鵡尖叫', emoji: '🦜', desc: '高音亮麗的叫聲', base: 1500, type: 'bird', species: 'bird' },
+    { id: 'parrot', name: '鸚鵡尖叫', emoji: '🦜', desc: '刺耳響亮的尖嘯', base: 1500, type: 'parrot', species: 'bird' },
     { id: 'bunny', name: '兔子咕咕', emoji: '🐰', desc: '滿足的磨牙聲', base: 150, type: 'bunny', species: 'small' },
     { id: 'guinea', name: '天竺鼠吱吱', emoji: '🐹', desc: '興奮的吱吱聲', base: 1400, type: 'squeak', species: 'small' }
   ],
